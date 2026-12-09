@@ -1,0 +1,113 @@
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:81: Warning: Field requires API level 30 (current min is 26): android.provider.Settings#ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS [InlinedApi]
+            val detail = Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:82: Warning: Field requires API level 30 (current min is 26): android.provider.Settings#EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME [InlinedApi]
+                .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+D:\прогр\algoquest\CustomNotifier-main\gradle\wrapper\gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.13 is available: 8.14.6 [AndroidGradlePluginVersion]
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\AndroidManifest.xml:3: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+    <application android:allowBackup="false" android:label="CustomNotifier 1.2"
+    ^
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\AndroidManifest.xml:3: Warning: Should explicitly set android:icon, there is no default [MissingApplicationIcon]
+    <application android:allowBackup="false" android:label="CustomNotifier 1.2"
+     ~~~~~~~~~~~
+
+   Explanation for issues of type "MissingApplicationIcon":
+   You should set an icon for the application as whole because there is no
+   default. This attribute must be set as a reference to a drawable resource
+   containing the image (for example @drawable/icon).
+
+   https://developer.android.com/studio/publish/preparing#publishing-configure
+
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:169: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        status.text = "Доступ: ${if (hasAccess()) "разрешён" else "НЕ разрешён"}\n" +
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:169: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        status.text = "Доступ: ${if (hasAccess()) "разрешён" else "НЕ разрешён"}\n" +
+                      ^
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:169: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        status.text = "Доступ: ${if (hasAccess()) "разрешён" else "НЕ разрешён"}\n" +
+                      ^
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:169: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        status.text = "Доступ: ${if (hasAccess()) "разрешён" else "НЕ разрешён"}\n" +
+                      ^
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:169: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        status.text = "Доступ: ${if (hasAccess()) "разрешён" else "НЕ разрешён"}\n" +
+                      ^
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:169: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        status.text = "Доступ: ${if (hasAccess()) "разрешён" else "НЕ разрешён"}\n" +
+                      ^
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:170: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            "Слушатель: ${if (MyNotificationListener.connected) "подключён" else "не подключён"}\n" +
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:171: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            "Вибромотор: ${if (VibrationPlayer.vibrator(this).hasVibrator()) "найден" else "не найден"}\n" +
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\прогр\algoquest\CustomNotifier-main\app\src\main\java\com\example\notifier\MainActivity.kt:172: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            "Получено событий: ${prefs.getInt("event_count", 0)}\n" +
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 14 warnings

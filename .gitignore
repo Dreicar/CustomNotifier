@@ -1,0 +1,7 @@
+**/build/
+.gradle/
+local.properties
+signing.properties
+.signing/
+*.apk
+!dist/CustomNotifier-1.4-release.apk

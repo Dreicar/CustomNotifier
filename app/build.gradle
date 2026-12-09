@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+}
+
+android {
+    namespace "com.example.notifier"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.example.notifier.fixed"
+        minSdk 26
+        targetSdk 36
+        versionCode 5
+        versionName "1.4"
+    }
+
+    def signingFile = rootProject.file('signing.properties')
+    if (signingFile.exists()) {
+        def signingValues = new Properties()
+        signingFile.withInputStream { signingValues.load(it) }
+        signingConfigs {
+            release {
+                storeFile rootProject.file(signingValues['storeFile'])
+                storePassword signingValues['storePassword']
+                keyAlias signingValues['keyAlias']
+                keyPassword signingValues['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    // Настройки JVM для Java и Kotlin
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

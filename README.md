@@ -1,101 +1,61 @@
 # CustomNotifier
 
-**[English](README.en.md) | Русский**
+**English | [Русский](README.ru.md)**
 
-**Своя вибрация для уведомлений Android.** Выбирайте приложения, настраивайте ритм и силу вибрации и узнавайте о важных сообщениях на ощупь.
+Custom vibration patterns for Android notifications. Choose which apps to monitor and recognize notifications by their vibration.
 
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/oreo)
-[![Version](https://img.shields.io/badge/версия-1.4-blue)](dist/CustomNotifier-1.4-release.apk)
+[![Version](https://img.shields.io/badge/version-1.4-blue)](dist/CustomNotifier-1.4-release.apk)
 
-### [⬇ Скачать CustomNotifier 1.4 для Android](dist/CustomNotifier-1.4-release.apk?raw=true)
+### [Download CustomNotifier 1.4 for Android](dist/CustomNotifier-1.4-release.apk?raw=true)
 
-APK для Android 8.0 и новее. После скачивания откройте файл на устройстве и разрешите установку из выбранного источника, если Android попросит. SHA-256: `51fa4e514a611fa7135413d9765c31c7c324d8250e227f49ba65ebccda8fff84`.
+Requires Android 8.0 or later. APK SHA-256: `51fa4e514a611fa7135413d9765c31c7c324d8250e227f49ba65ebccda8fff84`.
 
-### Что умеет приложение
+## Features
 
-- Настраивать общий ритм вибрации и отдельные профили для приложений.
-- Выбирать готовые паттерны, число повторов и силу вибрации.
-- Работать со всеми приложениями или только с выбранными.
-- Показывать интерфейс на русском и английском языках.
-- Работать без доступа к интернету; содержимое уведомлений не сохраняется.
+- Set a general vibration pattern or individual profiles for apps.
+- Choose a preset, number of repetitions and vibration strength.
+- Monitor all apps or only those you select.
+- Use the interface in English or Russian; by default it follows the system language.
+- Works offline. Notification contents are not saved or sent to a server.
 
-Для работы необходимо вручную выдать приложению доступ к уведомлениям. Другие разрешения, которые нужно предоставлять вручную, не требуются. Android автоматически предоставляет обычное разрешение на вибрацию (`VIBRATE`); доступа к интернету приложение не запрашивает. Доступ к уведомлениям позволяет приложению читать уведомления, поэтому выдавайте его только если доверяете приложению. Инструкция по установке и включению доступа приведена ниже. Приложение учитывает беззвучный режим и режим «Не беспокоить».
+## Permissions and privacy
 
-## О версии 1.4
+**Notification access is the only access you need to grant manually.** Android grants the normal `VIBRATE` permission automatically. The app does not request internet access, accessibility access or root.
 
-Приложение воспроизводит выбранную вибрацию при новых уведомлениях других приложений. Основное исправление: фоновые вызовы используют `VibrationAttributes.USAGE_NOTIFICATION` на Android 13+ и `AudioAttributes.USAGE_NOTIFICATION` на Android 8–12. В исходнике использовался вызов без назначения, который Android может блокировать в фоне.
+Notification access allows CustomNotifier to read notifications, potentially including their contents. Grant it only if you trust the app. Notification contents are not saved. App package names seen by the listener are stored locally for the app picker.
 
-## Новое в 1.4: выбор языка
+## Installation and setup
 
-Кнопка **«Язык / Language»** вверху экрана открывает выбор: **Как в системе / System default**, **Русский**, **English**. По умолчанию используется язык системы; для неподдерживаемых языков интерфейс отображается на английском.
+1. Download the APK above and open it on your Android device. If prompted, allow installation from the source you used. Install CustomNotifier and open it.
+2. Tap **Notification access** in the app, select **CustomNotifier**, and enable access. The exact wording and location may vary by device.
+3. If Android blocks the switch for an app installed from an APK, open the system **App info** screen for CustomNotifier, tap the three-dot menu and select **Allow restricted settings**, then return to notification access and enable it. Only you can change this setting.
+4. Return to CustomNotifier and check that access is granted and the listener is connected. If needed, reconnect the listener or turn notification access off and on again.
+5. Select all apps or choose specific apps, save your selection, set and save a vibration profile, then use the vibration test. Finally, receive a new notification from another app with CustomNotifier in the background.
 
-Переведены главный экран, выбор приложений, редакторы профилей, пресеты, сообщения об ошибках и диагностика. На Android 13+ используется системный LocaleManager: выбранный язык также доступен в системных настройках приложения. На Android 8–12 выбор сохраняется внутри CustomNotifier. Изменения применяются при пересоздании экрана; несохранённый черновик общего профиля восстанавливается, сохранённые профили, выбор приложений и параметры вибрации не меняются. Запланированный отложенный тест при пересоздании отменяется.
+If you have an older separate installation of CustomNotifier, disable its notification access to avoid duplicate vibrations. Version 1.4 can update versions 1.1–1.3 signed with the same key. The original `com.example.notifier` package remains a separate app.
 
-Диагностика теперь хранит коды результатов и переводит их при отображении, поэтому прежний язык события не влияет на новые результаты. Старые сохранённые русские сообщения также переводятся. Числа и даты диагностического экрана используют выбранную локаль. Системные окна Android и названия сторонних приложений определяются самой системой и приложениями.
+## Behaviour and limitations
 
-Установите `dist/CustomNotifier-1.4-release.apk` поверх версии 1.3: пакет и ключ подписи прежние. Обновление автоматически на телефон не устанавливается. Смена языка на реальном устройстве в этой сборке ещё не проверялась.
+- CustomNotifier respects silent mode and Do Not Disturb. System notification vibration settings must also allow vibration.
+- It adds its own vibration; it cannot reliably cancel another app's vibration. To avoid two patterns, disable vibration for the relevant notification channel in the source app while leaving that channel's notifications enabled.
+- Older notifications present when the listener connects are not replayed. Some updates, ongoing notifications and group summaries are ignored; events close together may be combined.
+- Actual vibration strength depends on the device and system settings. A successful vibration API call does not confirm that the motor physically vibrated.
+- Install the app in the user profile receiving notifications. After a reboot, unlock that profile before using the app.
+- Language selection in version 1.4 has not yet been tested on a physical device.
 
-## Возможности 1.3
+## Building from source
 
-**«Выбрать приложения»** открывает список с иконками и поиском по названию/пакету. Включите «Все приложения» либо выключите его и отметьте нужные. Нажмите «Сохранить» в этом окне. Если «Все приложения» выключено и ни одно не отмечено, вибрация не вызывается ни для одного приложения. Выбор сохраняется независимо от общего профиля. Старый фильтр версии 1.2 переносится автоматически: старой пустой выборке соответствует «Все приложения», непустой — прежний список.
-
-**«Паттерн и сила для приложения»** открывает список приложений и отдельный редактор. Включите «Собственный профиль», выберите паттерн, число повторов и силу; нажмите «Сохранить» в редакторе. Выключите «Собственный профиль» и сохраните, чтобы приложение снова наследовало общий профиль, включая его последующие изменения. Сам профиль не добавляет приложение в фильтр обработки. Для приложений без собственного профиля используется общий сохранённый профиль.
-
-**«Выбрать готовый паттерн»** доступно в общем и индивидуальном редакторах. Пресеты: Короткий, Двойной, Тройной, Заметный, Длинный и Исходный. Выберите строку и нажмите «Тест» для проверки без сохранения; «Применить» меняет ритм и число повторов в редакторе. Выбранная сила сохраняется. Затем сохраните профиль в его редакторе.
-
-Сила задаётся ползунком 1–255 или переключателем «Использовать системную силу». 255 — максимальная запрашиваемая амплитуда; реальные ощущения зависят от мотора и системных настроек. Паузы всегда имеют нулевую амплитуду. Старое значение силы сохраняется при обновлении.
-
-Список включает приложения с иконкой запуска, ранее выбранные приложения, приложения с профилями и до 200 пакетов, от которых получены уведомления. Поэтому приложение без значка запуска появляется после первого события; у недоступного/удалённого пакета может показываться только имя пакета и стандартная иконка. Чужие профили Android не перечисляются. Используется ограниченный запрос MAIN/LAUNCHER в manifest, без разрешения QUERY_ALL_PACKAGES. Названия увиденных пакетов хранятся только локально; тексты уведомлений не сохраняются.
-
-APK 1.3 подписан тем же ключом и использует тот же пакет, что 1.1/1.2: устанавливается поверх них с сохранением настроек. Приложение не устанавливается на телефон автоматически.
-
-## Установка и проверка
-
-1. Установите `CustomNotifier-1.4-release.apk` из папки `dist`. Приложение называется **CustomNotifier 1.4**, package ID `com.example.notifier.fixed`. Версии 1.1–1.3 обновляются поверх. Самая первая версия `com.example.notifier` остаётся отдельным приложением, поскольку исходный ключ её подписи не предоставлен.
-2. Отключите старому CustomNotifier доступ к уведомлениям, чтобы две версии не срабатывали одновременно. Откройте новую версию.
-3. Нажмите «1. Доступ к уведомлениям» и разрешите доступ **CustomNotifier — вибрация уведомлений** новой версии. Если Android блокирует переключатель, откройте сведения о новом приложении → ⋮ → «Разрешить ограниченные настройки», затем повторите выдачу доступа. Возможность снять ограничение доступна только пользователю, приложение её не обходит.
-4. В приложении должны появиться «Доступ: разрешён» и «Слушатель: подключён». При необходимости нажмите «Переподключить слушатель» либо выключите и снова включите доступ. После принудительной остановки снова откройте приложение и проверьте статус.
-5. Для первого теста включите «Все приложения» в выборе приложений и сохраните. Сохраните общий профиль и нажмите «Тест вибрации». Затем проверьте тест через 5 секунд, свернув приложение. Наконец получите **новое** сообщение из другого приложения при свёрнутом CustomNotifier и заблокированном экране.
-6. После сообщения откройте диагностику: там отображаются счётчик событий, имя пакета, время последнего события и результат обработки. Содержимое уведомлений не сохраняется. Для индивидуальной проверки задайте двум приложениям разные ритмы, получите по одному новому уведомлению с интервалом больше 750 мс и сравните вибрацию. Затем выключите собственный профиль одного из них и проверьте наследование общего.
-
-Установите CustomNotifier в обычном пользовательском профиле, в котором приходят уведомления. NotificationListenerService не работает как слушатель внутри рабочего профиля. После перезагрузки сначала разблокируйте профиль. До первой разблокировки приложение не работает с зашифрованными настройками.
-
-## Поведение и ограничения
-
-- Паттерн: пауза, вибрация, пауза, вибрация… в миллисекундах. Например `0,400,100,400,100,400`; повторы 1–10, длительность каждого сегмента 0–10000 мс, всего до 30 секунд. Неверные значения отклоняются и не приводят к падению слушателя. Нечётное число сегментов допускается: фаза паузы/импульса сохраняется при каждом повторе.
-- Переключатель «Все приложения» задаёт обработку всех пакетов. При выключенном переключателе обрабатываются только отмеченные пакеты. Настройки исходной версии com.example.notifier автоматически не импортируются; настройки версий 1.1/1.2 сохраняются.
-- Старые уведомления при подключении не воспроизводятся. Одинаковые обновления, `FLAG_ONLY_ALERT_ONCE` после первого события, сводки групп и постоянные уведомления пропускаются. Из серии событий в пределах 750 мс воспроизводится одно. Изменённое содержимое существующего уведомления может вызвать новую вибрацию, если приложение-источник не выставило ONLY_ALERT_ONCE.
-- В беззвучном режиме и при любом активном «Не беспокоить» CustomNotifier делает паузу. Системная интенсивность и разрешение вибрации уведомлений также должны позволять вибрацию. Приложение не обходит DND и системные ограничения.
-- Приложение **добавляет** собственную вибрацию, но не может гарантированно отменить штатную вибрацию чужого приложения. Для одного паттерна отключите вибрацию нужного канала в настройках приложения-источника, оставив уведомления канала включёнными. Общесистемную вибрацию уведомлений оставьте включённой.
-- «Вибрация отправлена системе» означает успешный вызов API; Android не сообщает приложению, сработал ли мотор физически. Если событие не пришло вообще, проверьте доступ слушателя, профиль и доставку уведомлений исходного приложения.
-- Не нужны root, Google Play, служба доступности, разрешение на интернет или отключение защит GrapheneOS. Уведомления не отправляются на сервер. Отдельная foreground-служба и постоянное собственное уведомление не используются: жизненным циклом слушателя управляет Android.
-
-## Сборка и ключ подписи
-
-JDK 17, Gradle 8.13, Android Gradle Plugin 8.11.1, Kotlin 2.1.20, Android SDK 36, Build Tools 35.0.0. minSdk 26, targetSdk 36; на подключённом Pixel 9 подтверждены Android 17 / API 37 / GrapheneOS 2026102100. Само по себе значение targetSdk 36 не запрещает запуск на API 37.
-
-Укажите локальный SDK в `local.properties`, установите JAVA_HOME. Для нового локального ключа один раз выполните `./prepare-signing.ps1`. Затем:
+The project uses JDK 17, Gradle 8.13, Android Gradle Plugin 8.11.1, Kotlin 2.1.20, Android SDK 36 and Build Tools 35.0.0. Set up the SDK in `local.properties` and set `JAVA_HOME`. For a new local signing key, run `./prepare-signing.ps1` once on Windows. Then run:
 
 ```powershell
 ./gradlew.bat --no-daemon testDebugUnitTest lintRelease assembleRelease
 ```
 
-На этом компьютере при JDK 17 потребовались два локальных исправления окружения: удалить лишние кавычки из PATH **только в процессе сборки** и согласовать кодировку аргументов Java с кириллицей в пути. Проверенная команда PowerShell:
+The release APK is written to `app/build/outputs/apk/release/`. Without `signing.properties`, the release is unsigned. Keep your signing key and `signing.properties` private and backed up; updates must use the same signing key. See the [Russian documentation](README.ru.md) for further build details and technical behaviour.
 
-```powershell
-$env:PATH = (($env:PATH -replace '"', '') -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) -join ';'
-./gradlew.bat --no-daemon '-Dorg.gradle.jvmargs=-Xmx2048m -Dfile.encoding=windows-1251' testDebugUnitTest lintRelease assembleRelease
-```
+## Android documentation
 
-Это обход особенностей локальной Windows/JDK 17, а не настройка телефона или требование к Android. На других ОС параметр windows-1251 не нужен. Короткий ASCII-путь Windows к SDK указан в local.properties, чтобы избежать предупреждений нативных инструментов о кириллице.
-
-Результат Gradle: `app/build/outputs/apk/release/app-release.apk`. Ключ `.signing/customnotifier.p12` и `signing.properties` созданы локально и исключены из Git. Храните их вместе в приватной резервной копии: последующие обновления должны быть подписаны тем же ключом. Не публикуйте эти файлы. Без signing.properties Gradle создаст неподписанный release; его нельзя считать готовым установочным APK.
-
-Тесты проверяют валидацию паттернов, конечную длительность, фазы нечётных паттернов, подавление дубликатов, удаление уведомления и начальное заполнение после переподключения.
-
-## Источники поведения платформы
-
-- [Vibrator: назначение для фоновых вызовов](https://developer.android.com/reference/android/os/Vibrator)
-- [NotificationListenerService: доступ и подключение](https://developer.android.com/reference/android/service/notification/NotificationListenerService)
-- [Ограниченные настройки APK, установленных вручную](https://support.google.com/android/answer/12623953?hl=ru)
-- [GrapheneOS 2026102100](https://grapheneos.org/releases#2026102100)
+- [Notification listener service](https://developer.android.com/reference/android/service/notification/NotificationListenerService)
+- [Allow restricted settings](https://support.google.com/android/answer/12623953?hl=en)
+- [Vibrator](https://developer.android.com/reference/android/os/Vibrator)

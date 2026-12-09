@@ -33,8 +33,6 @@ Notification access allows CustomNotifier to read notifications, potentially inc
 4. Return to CustomNotifier and check that access is granted and the listener is connected. If needed, reconnect the listener or turn notification access off and on again.
 5. Select all apps or choose specific apps, save your selection, set and save a vibration profile, then use the vibration test. Finally, receive a new notification from another app with CustomNotifier in the background.
 
-If you have an older separate installation of CustomNotifier, disable its notification access to avoid duplicate vibrations. Version 1.4 can update versions 1.1–1.3 signed with the same key. The original `com.example.notifier` package remains a separate app.
-
 ## Behaviour and limitations
 
 - CustomNotifier respects silent mode and Do Not Disturb. System notification vibration settings must also allow vibration.
